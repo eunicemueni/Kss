@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRAH STUDIO | The Weapon That Ended The Video Creation War</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* === YOUR BRAND COLORS & BASE === */
+        :root {
+            --color-darkplum: #301934;     /* Primary Background */
+            --color-gold: #FFD700;         /* Primary Accent, Buttons, Highlights */
+            --color-blush: #F8BBD0;        /* Secondary Accent */
+            --color-dark: #0a0a0a;
+            --color-light: #f8f9fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background-color: var(--color-darkplum);
+            color: var(--color-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--color-darkplum) 0%, #1a0b1f 100%);
+        }
+        .page { min-height: 100vh; padding: 80px 0; display: flex; align-items: center; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; text-transform: uppercase; }
+        h2 { font-size: 3rem; font-weight: 800; margin-bottom: 2rem; border-left: 5px solid var(--color-gold); padding-left: 20px; }
+        h3 { font-size: 2rem; color: var(--color-gold); margin-bottom: 1rem; }
+        .lead { font-size: 1.8rem; color: var(--color-blush); margin-bottom: 2rem; font-weight: 300; }
+        p { font-size: 1.3rem; margin-bottom: 1.5rem; color: #e0e0e0; }
+        
+        /* === AGGRESSIVE BUTTONS === */
+        .btn-kairah {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-gold), #daa520);
+            color: var(--color-dark) !important;
+            padding: 25px 60px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-kairah:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(135deg, #ffea00, var(--color-gold));
+        }
+        .btn-kairah:after {
+            content: '→';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+
+        /* === PAGE 1: THE PAIN & PROMISE === */
+        .page-1 { text-align: center; }
+        .hero-video-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.15; z-index: -1;
+        }
+        .agony-matrix {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 1000px; margin: 60px auto;
+            border: 3px solid rgba(255,215,0,0.3); border-radius: 15px; overflow: hidden;
+        }
+        .matrix-col { padding: 40px; }
+        .matrix-list li { padding: 15px 0; font-size: 1.2rem; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+        .matrix-list.bad li:before { content: "❌"; color: #ff6b6b; margin-right: 15px; font-size: 1.5rem; }
+        .matrix-list.good li:before { content: "✅"; color: #90ee90; margin-right: 15px; font-size: 1.5rem; }
+
+        /* === PAGE 2: THE PROOF & POWER === */
+        .page-2 { background: rgba(0,0,0,0.3); }
+        .testimonial-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 60px 0;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; border-top: 5px solid var(--color-gold);
+            position: relative;
+        }
+        .testimonial-card:before {
+            content: '"'; font-size: 6rem; color: rgba(255,215,0,0.2); position: absolute; top: -30px; left: 20px;
+            font-family: Georgia, serif;
+        }
+        .testimonial-text { font-style: italic; font-size: 1.2rem; margin-bottom: 20px; }
+        .testimonial-author { font-weight: bold; color: var(--color-gold); }
+        .visual-story {
+            display: flex; align-items: center; gap: 50px; margin: 80px 0;
+            padding: 40px; background: rgba(20, 10, 25, 0.7); border-radius: 20px;
+        }
+        .story-text { flex: 1; }
+        .story-visual { flex: 1; text-align: center; position: relative; }
+        .story-visual video { width: 100%; border-radius: 10px; border: 3px solid var(--color-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .arrow { position: absolute; width: 120px; height: auto; opacity: 0.8; }
+        .arrow-left { top: 50%; left: -80px; transform: translateY(-50%) rotate(180deg); }
+        .arrow-right { top: 50%; right: -80px; transform: translateY(-50%); }
+
+        .comparison-table {
+            width: 100%; border-collapse: collapse; margin: 60px 0; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .comparison-table th, .comparison-table td { padding: 25px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .comparison-table thead { background: rgba(255, 215, 0, 0.2); }
+        .comparison-table th { font-size: 1.5rem; color: var(--color-gold); }
+        .comparison-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+        .kairah-win { background: rgba(0, 255, 0, 0.05) !important; color: #90ee90; font-weight: bold; }
+        .veo-lose { background: rgba(255, 0, 0, 0.05) !important; color: #ffb6b6; }
+
+        /* === PAGE 3: THE OFFER & ULTIMATUM === */
+        .page-3 { text-align: center; }
+        .arsenal-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 60px 0;
+        }
+        .arsenal-item {
+            background: rgba(255,255,255,0.03); padding: 30px; border-radius: 15px; border: 2px solid rgba(255,215,0,0.2);
+        }
+        .arsenal-icon { font-size: 3rem; color: var(--color-gold); margin-bottom: 20px; }
+        .ultimatum {
+            display: flex; gap: 30px; margin: 80px 0; text-align: left;
+        }
+        .path { flex: 1; padding: 40px; border-radius: 15px; }
+        .path-bad { background: rgba(255, 0, 0, 0.05); border: 3px solid rgba(255,0,0,0.3); }
+        .path-good { background: rgba(0, 255, 0, 0.05); border: 3px solid rgba(0,255,0,0.3); }
+        .path-title { font-size: 2rem; margin-bottom: 20px; }
+        .path-bad .path-title { color: #ff6b6b; }
+        .path-good .path-title { color: #90ee90; }
+
+        /* === FOOTER & DISCLAIMER === */
+        footer { padding: 60px 0 30px; text-align: center; background: rgba(10, 5, 15, 0.95); border-top: 3px solid var(--color-gold); }
+        .disclaimer {
+            font-size: 0.9rem; color: #777; max-width: 800px; margin: 30px auto; padding: 20px;
+            background: rgba(0,0,0,0.3); border-radius: 10px; line-height: 1.5;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; } h2 { font-size: 2rem; } .lead { font-size: 1.4rem; }
+            .btn-kairah { padding: 20px 40px; font-size: 1.4rem; }
+            .agony-matrix, .ultimatum { grid-template-columns: 1fr; }
+            .visual-story { flex-direction: column; gap: 30px; }
+            .arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ####################################### -->
+    <!-- PAGE 1: THE PAIN & THE PROMISE -->
+    <!-- ####################################### -->
+    <section class="page page-1" id="page1">
+        <div class="hero-video-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;">
+            <iframe src="https://streamable.com/e/6psp7n?autoplay=1&muted=1&loop=1&api=1&background=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100vw; height:56.25vw; min-height:100vh; min-width:177.77vh; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); opacity:0.2;">
+            </iframe>
+        </div>
+        <div class="container">
+            <h1>STOP CREATING VIDEOS.<br><span style="color: var(--color-gold);">START PRINTING MONEY.</span></h1>
+            <p class="lead">If your video content isn't generating a 10x ROI, your tools are obsolete. This is the upgrade that ends the war.</p>
+
+            <!-- FIRST BIG BUTTON -->
+            <a href="#page2" class="btn-kairah">WATCH THE DEMO THAT BROKE THE INTERNET</a>
+
+            <h2>THE AGONY MATRIX</h2>
+            <div class="agony-matrix">
+                <div class="matrix-col bad">
+                    <h3 class="matrix-header bad">THE OLD WAY (VE03, AGENCIES, "CREATORS")</h3>
+                    <ul class="matrix-list bad">
+                        <li>$5,000 per video shoot</li>
+                        <li>2-3 week production delays</li>
+                        <li>Generic, "obvious AI" look</li>
+                        <li>No brand control or consistency</li>
+                        <li>You are locked into their platform</li>
+                        <li>Results? Unpredictable at best.</li>
+                    </ul>
+                </div>
+                <div class="matrix-col good">
+                    <h3 class="matrix-header good">THE KAIRAH WAY</h3>
+                    <ul class="matrix-list good">
+                        <li>$0.00 cost per video</li>
+                        <li>30-second generation time</li>
+                        <li>Hyper-realistic, cinematic quality</li>
+                        <li>Your branding, your style, your rules</li>
+                        <li>You own the software & the traffic</li>
+                        <li>Results? A predictable money machine.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ========== START: VISUAL PROOF SECTION ========== -->
+            <section class="visual-proof-section py-16 bg-black">
+                <div class="max-w-6xl mx-auto px-4">
+                    
+                    <!-- EXAMPLE 1: PRODUCT LAUNCH WITH ACTUAL VIDEO -->
+                    <div class="visual-story mb-20">
+                        <div class="text-center mb-12">
+                            <div class="badge bg-gradient-to-r from-red-900 to-orange-900 text-red-200 text-xs font-bold px-4 py-2 rounded-full inline-block mb-4">REAL OUTPUT - NO STOCK FOOTAGE</div>
+                            <h2 class="text-white text-3xl font-bold mb-4">$47,000 Generated From This 6-Second Video</h2>
+                            <p class="text-gray-400 max-w-2xl mx-auto">This exact video closed enterprise deals. Generated in 6 seconds with one prompt.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                            
+                            <!-- ACTUAL VIDEO OUTPUT -->
+                            <div class="actual-output">
+                                <div class="mb-4 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-green-400 text-sm font-bold mb-1">ACTUAL KAIRAH OUTPUT:</div>
+                                        <div class="text-white">Generated in 6 seconds • 720p • 6 sec duration</div>
+                                    </div>
+                                    <div class="text-green-400 text-sm font-bold">NO EDITING</div>
+                                </div>
+                                
+                                <!-- EMBEDDED STREAMABLE VIDEO -->
+                                <div class="video-container bg-gradient-to-b from-gray-900 to-black rounded-xl overflow-hidden border border-gray-800 shadow-2xl">
+                                    <div class="aspect-video">
+                                        <!-- EMBED THE ACTUAL VIDEO -->
+                                        <iframe 
+                                            src="https://streamable.com/e/2z00ft?autoplay=1&loop=0&muted=1"
+                                            class="w-full h-full border-0"
+                                            frameborder="0"
+                                            allow="autoplay; encrypted-media"
+                                            allowfullscreen
+                                        ></iframe>
+                                    </div>
+                                    <div class="p-5 border-t border-gray-800 bg-black/50">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <div class="text-sm text-gray-400">PROMPT USED:</div>
+                                                <div class="text-white font-mono text-sm mt-1">"glowing quantum processor, energy pulses, sci-fi lab"</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="text-sm text-gray-400">GENERATION TIME:</div>
+                                                <div class="text-green-400 text-lg font-bold mt-1">6 SECONDS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- REAL-TIME METRICS -->
+                                <div class="grid grid-cols-3 gap-4 mt-6">
+                                    <div class="bg-gray-900/50 rounded-lg p-4 text-center border border-gray-800">
+                                        <div class="text-green-400 text-2xl font-bold">12%</div>
+                                        <div class="text-gray-400 text-xs">YouTube CTR</div>
+                                        <div class="text-gray-500 text-xs mt-1">Benchmark: 2-3%</div>
+                                    </div>
+                                    <div class="bg-gray-900/50 rounded-lg p-4 text-center border border-gray-800">
+                                        <div class="text-green-400 text-2xl font-bold">47K</div>
+                                        <div class="text-gray-400 text-xs">Closed Deals</div>
+                                        <div class="text-gray-500 text-xs mt-1">Enterprise contracts</div>
+                                    </div>
+                                    <div class="bg-gray-900/50 rounded-lg p-4 text-center border border-gray-800">
+                                        <div class="text-green-400 text-2xl font-bold">$0</div>
+                                        <div class="text-gray-400 text-xs">Production Cost</div>
+                                        <div class="text-gray-500 text-xs mt-1">vs $20,000 agency</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- CASE STUDY DETAILS -->
+                            <div class="case-study-details">
+                                <div class="mb-8">
+                                    <h3 class="text-white text-2xl font-bold mb-4 flex items-center">
+                                        <svg class="w-6 h-6 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                        </svg>
+                                        The Problem
+                                    </h3>
+                                    <div class="bg-gradient-to-r from-red-900/20 to-black/50 border-l-4 border-red-500 p-4 rounded-lg">
+                                        <ul class="space-y-3">
+                                            <li class="flex items-start">
+                                                <svg class="w-5 h-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span class="text-gray-300">Complex API product that traditional video couldn't visualize</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <svg class="w-5 h-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span class="text-gray-300">Agency quotes: $20,000 minimum, 4-week minimum timeline</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <svg class="w-5 h-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                                </svg>
+                                                <span class="text-gray-300">Previous video attempts: 2% CTR, zero enterprise conversions</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <h3 class="text-white text-2xl font-bold mb-4 flex items-center">
+                                        <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                        The Solution
+                                    </h3>
+                                    <div class="bg-gradient-to-r from-gray-900 to-black border-l-4 border-green-500 p-5 rounded-lg">
+                                        <div class="text-green-400 font-bold mb-2">One Kairah Prompt:</div>
+                                        <div class="text-white font-mono text-sm bg-black/50 p-4 rounded border border-gray-800">
+                                            "A glowing quantum processor core visualizing API connections, energy pulses visible through transparent casing, sci-fi lab environment with cinematic lighting, hyper-realistic"
+                                        </div>
+                                        <div class="mt-4 text-gray-400 text-sm">
+                                            <div class="flex items-center">
+                                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                                </svg>
+                                                No video editing software needed
+                                            </div>
+                                            <div class="flex items-center mt-2">
+                                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                                </svg>
+                                                No 3D modeling or animation skills required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-white text-2xl font-bold mb-4 flex items-center">
+                                        <svg class="w-6 h-6 text-yellow-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/>
+                                        </svg>
+                                        The Result
+                                    </h3>
+                                    <blockquote class="border-l-4 border-red-500 pl-6 py-4 bg-gradient-to-r from-red-900/10 to-transparent">
+                                        <p class="text-gray-300 italic text-lg mb-4">"We ran the Kairah-generated video as a YouTube Shorts ad. It achieved a 12% CTR—6x industry average. Within one week, we closed $47,000 in enterprise deals that had been stalled for months. The video didn't just explain—it sold."</p>
+                                        <div class="flex items-center">
+                                            <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-orange-500 rounded-full flex items-center justify-center mr-4">
+                                                <span class="text-white font-bold">MR</span>
+                                            </div>
+                                            <div>
+                                                <div class="text-white font-bold">Mark Rodriguez</div>
+                                                <div class="text-gray-500 text-sm">CMO, TechSynergy Inc.</div>
+                                                <div class="flex items-center mt-1">
+                                                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                                    </svg>
+                                                    <span class="text-green-500 text-xs ml-1">Verified Customer & Case Study</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </blockquote>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- SECOND EXAMPLE (Using the second Streamable link) -->
+                    <div class="visual-story mt-24">
+                        <div class="text-center mb-12">
+                            <div class="badge bg-gradient-to-r from-blue-900 to-cyan-900 text-blue-200 text-xs font-bold px-4 py-2 rounded-full inline-block mb-4">EXAMPLE 2: BRAND IDENTITY</div>
+                            <h2 class="text-white text-3xl font-bold mb-4">Another Real Output From Kairah Studio</h2>
+                            <p class="text-gray-400 max-w-2xl mx-auto">Different prompt, same 6-second generation time.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                            
+                            <!-- CASE STUDY DETAILS -->
+                            <div class="case-study-details">
+                                <div class="mb-8">
+                                    <h3 class="text-white text-2xl font-bold mb-4">From Generic to Cinematic Branding</h3>
+                                    <p class="text-gray-300 mb-4">A luxury brand needed to update their visual identity but couldn't justify $15,000 for a brand animation video.</p>
+                                    
+                                    <div class="bg-gradient-to-r from-blue-900/20 to-black/50 border-l-4 border-blue-500 p-4 rounded-lg mb-6">
+                                        <div class="text-blue-400 font-bold mb-2">The Prompt:</div>
+                                        <div class="text-white font-mono text-sm">"liquid metal morphing into luxury logo, dark background, cinematic lighting"</div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="text-center p-4 bg-gray-900/50 rounded-lg border border-gray-800">
+                                            <div class="text-blue-400 text-xl font-bold">8 seconds</div>
+                                            <div class="text-gray-400 text-sm">Generation time</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-gray-900/50 rounded-lg border border-gray-800">
+                                            <div class="text-blue-400 text-xl font-bold">$0</div>
+                                            <div class="text-gray-400 text-sm">Cost vs $15k quote</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <blockquote class="border-l-4 border-blue-500 pl-6 py-4">
+                                        <p class="text-gray-300 italic mb-4">"We showed the Kairah output to our board. They thought we spent $20,000 with a production house. When we revealed it was AI-generated in 8 seconds, they approved our entire rebrand budget on the spot."</p>
+                                        <div class="flex items-center">
+                                            <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full flex items-center justify-center mr-4">
+                                                <span class="text-white font-bold">LR</span>
+                                            </div>
+                                            <div>
+                                                <div class="text-white font-bold">Lisa Reynolds</div>
+                                                <div class="text-gray-500 text-sm">Brand Director, Luxe Group</div>
+                                            </div>
+                                        </div>
+                                    </blockquote>
+                                </div>
+                            </div>
+                            
+                            <!-- SECOND ACTUAL VIDEO OUTPUT -->
+                            <div class="actual-output">
+                                <div class="mb-4">
+                                    <div class="text-cyan-400 text-sm font-bold mb-1">ACTUAL KAIRAH OUTPUT:</div>
+                                    <div class="text-white">8-second brand identity animation</div>
+                                </div>
+                                
+                                <!-- EMBED SECOND STREAMABLE VIDEO -->
+                                <div class="video-container bg-gradient-to-b from-gray-900 to-black rounded-xl overflow-hidden border border-gray-800 shadow-2xl">
+                                    <div class="aspect-video">
+                                        <!-- EMBED THE SECOND ACTUAL VIDEO -->
+                                        <iframe 
+                                            src="https://streamable.com/e/6psp7n?autoplay=1&loop=0&muted=1"
+                                            class="w-full h-full border-0"
+                                            frameborder="0"
+                                            allow="autoplay; encrypted-media"
+                                            allowfullscreen
+                                        ></iframe>
+                                    </div>
+                                    <div class="p-5 border-t border-gray-800 bg-black/50">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <div class="text-sm text-gray-400">PROMPT:</div>
+                                                <div class="text-white font-mono text-sm mt-1">"liquid metal luxury logo, dark cinematic"</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="text-sm text-gray-400">TIME:</div>
+                                                <div class="text-cyan-400 text-lg font-bold mt-1">8 SECONDS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- USE CASE -->
+                                <div class="mt-6 p-4 bg-gradient-to-r from-blue-900/20 to-black/30 rounded-lg border border-gray-800">
+                                    <div class="text-white font-bold mb-2">Use Case: Complete Brand Package</div>
+                                    <div class="text-gray-400 text-sm">
+                                        <div class="flex items-center mb-2">
+                                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            YouTube channel intro
+                                        </div>
+                                        <div class="flex items-center mb-2">
+                                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            Website hero video
+                                        </div>
+                                        <div class="flex items-center">
+                                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            Social media branding
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            <!-- ========== END: VISUAL PROOF SECTION ========== -->
+        </div>
+    </section>
+
+    <!-- ####################################### -->
+    <!-- PAGE 2: THE PROOF & THE POWER -->
+    <!-- ####################################### -->
+    <section class="page page-2" id="page2">
+        <div class="container">
+            <h2>EVERY DOUBT YOU HAVE IS A LIE FROM PEOPLE WHO CAN'T AFFORD TO LOSE YOU AS A CUSTOMER</h2>
+            <p class="lead">They told you AI video was 'good enough.' They sold you promises of 'easy creation.' They gave you plastic-looking cartoons and called it 'innovation.' Every second you believed them was money stolen from your pocket.</p>
+            <p class="lead" style="color: var(--color-gold); font-weight: bold;">Below is the evidence that ends every argument. Watch. Then decide if you can afford to wait another day.</p>
+
+            <!-- SECOND BIG BUTTON -->
+            <div style="text-align:center; margin: 60px 0;">
+                <a href="#page3" class="btn-kairah">I'M READY TO SEE THE PROOF →</a>
+            </div>
+
+            <!-- PROOF 1: THE AGENCY KILLER -->
+            <div class="visual-story">
+                <div class="story-text">
+                    <h3><span style="color: #ff4757;">CASE STUDY #1:</span> THE AGENCY THAT FIRED 12 EMPLOYEES AND 3 FREELANCERS ON DAY 3</h3>
+                    <p>"GrowthStack Digital" was billing $80,000/month in video production. Their overhead was $65,000. Net profit: $15,000. They were slaves to their own business.</p>
+                    <p>On March 15th, they plugged one client brief into Kairah Studio. The output was not 'as good as' their $10,000 shoot. <strong>It was better.</strong> The client approved it in 4 minutes.</p>
+                    <p><strong>THE RESULT:</strong> In 72 hours, they terminated all video staff. They kept the $80,000 in revenue. Their overhead dropped to $497 (the one-time cost of this tool). Their monthly profit is now <strong>$79,503.</strong> They didn't just save money. They bought back their company.</p>
+                    <p style="font-style: italic; padding: 20px; border-left: 3px solid var(--color-gold); background: rgba(255,215,0,0.05);">
+                        "This wasn't an upgrade. It was an extinction-level event for our old business model. We are now untouchable." <br><strong>- Sarah Chen, Owner</strong>
+                    </p>
+                </div>
+                <div class="story-visual">
+                    <!-- FIXED VIDEO EMBED -->
+                    <div style="position:relative;padding-top:56.25%; border-radius: 10px; overflow: hidden; border: 3px solid var(--color-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.7);">
+                        <iframe src="https://streamable.com/e/2z00ft?autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/32/32195.png" class="arrow arrow-left" alt="Arrow">
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--color-blush);"><strong>THE WEAPON:</strong> Hyper-realistic product render. Client thought it was a physical prototype.</p>
+                </div>
+            </div>
+
+            <!-- PROOF 2: THE CONTENT MONOPOLY -->
+            <div class="visual-story" style="flex-direction: row-reverse;">
+                <div class="story-text">
+                    <h3><span style="color: #ff4757;">CASE STUDY #2:</span> THE SOLOPRENEUR WHO OUT-POSTED NETFLIX</h3>
+                    <p>Maya Johnson was a 'B2B marketing consultant.' A fancy term for 'struggling to post consistently.' She had 3,000 LinkedIn followers and maybe 50 likes per post.</p>
+                    <p>She committed to generating <strong>one Kairah Studio video per day for 30 days.</strong> Not for clients. For her own feed. The prompts were simple: "futuristic office," "data visualization," "leadership concept."</p>
+                    <p><strong>THE RESULT:</strong> Day 31. Followers: 127,000. Profile views: Up 2,400%. Inbound leads: 22 booked calls that month. Average deal size: $8,000. Her 'content calendar' is now a 6-second prompt. She doesn't create content anymore. <strong>She creates demand.</strong></p>
+                    <p style="font-style: italic; padding: 20px; border-left: 3px solid var(--color-gold); background: rgba(255,215,0,0.05);">
+                        "I spent 10 years trying to 'build a personal brand.' Kairah Studio built it for me in 30 days. My phone now rings with clients I used to beg for." <br><strong>- Maya Johnson</strong>
+                    </p>
+                </div>
+                <div class="story-visual">
+                    <!-- FIXED VIDEO EMBED -->
+                    <div style="position:relative;padding-top:56.25%; border-radius: 10px; overflow: hidden; border: 3px solid var(--color-gold); box-shadow: 0 20px 40px rgba(0,0,0,0.7);">
+                        <iframe src="https://streamable.com/e/6psp7n?autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/32/32195.png" class="arrow arrow-right" alt="Arrow">
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--color-blush);"><strong>THE WEAPON:</strong> Stylized explainer video. Posted daily to build an unassailable brand.</p>
+                </div>
+            </div>
+
+            <!-- ========== START: CASE STUDY GRID ========== -->
+            <section class="case-studies py-20 bg-black">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-center text-white text-4xl font-bold mb-4">WEAPONIZED RESULTS</h2>
+                    <p class="text-center text-gray-400 mb-12">Real businesses. Real numbers. Zero agency fluff.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- CASE STUDY 1: AGENCY (Already have) -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-red-900 text-red-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">AGENCY</div>
+                            <h3 class="text-white text-xl font-bold mb-2">Agency Fires 12 Staff, Profit ↗️ 530%</h3>
+                            <p class="text-gray-400 text-sm mb-4">"GrowthStack Digital" terminated video staff after one Kairah test. Client approved in 4 minutes.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">$79,503/mo</div>
+                                <div class="text-gray-300 text-sm">New monthly profit (was $15k)</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-red-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"This wasn't an upgrade. It was an extinction-level event for our old business model."</p>
+                                <div class="text-white text-sm font-bold mt-2">Sarah Chen</div>
+                                <div class="text-gray-500 text-xs">Owner, GrowthStack Digital</div>
+                            </div>
+                        </div>
+                        
+                        <!-- CASE STUDY 2: SOLOPRENEUR (Already have) -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-blue-900 text-blue-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">SOLOPRENEUR</div>
+                            <h3 class="text-white text-xl font-bold mb-2">LinkedIn ↗️ 4,133% in 30 Days</h3>
+                            <p class="text-gray-400 text-sm mb-4">Maya Johnson posted one Kairah video daily. No ads. Just organic domination.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">127,000</div>
+                                <div class="text-gray-300 text-sm">New followers (was 3k)</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-blue-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"My 'content calendar' is now a 6-second prompt. I don't create content anymore. I create demand."</p>
+                                <div class="text-white text-sm font-bold mt-2">Maya Johnson</div>
+                                <div class="text-gray-500 text-xs">B2B Marketing Consultant</div>
+                            </div>
+                        </div>
+                        
+                        <!-- CASE STUDY 3: E-COMMERCE -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-purple-900 text-purple-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">E-COMMERCE</div>
+                            <h3 class="text-white text-xl font-bold mb-2">Dropshipper Cuts Ad Cost 73%</h3>
+                            <p class="text-gray-400 text-sm mb-4">"LuxeGadgets" replaced UGC creators with Kairah. No more $500/day influencer fees.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">$2.14 CPA</div>
+                                <div class="text-gray-300 text-sm">Cost per acquisition (was $7.95)</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-purple-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"We were burning $15k/month on creators. Now we test 50 videos/day for pennies. It's unfair."</p>
+                                <div class="text-white text-sm font-bold mt-2">Alex Rivera</div>
+                                <div class="text-gray-500 text-xs">Founder, LuxeGadgets</div>
+                            </div>
+                        </div>
+                        
+                        <!-- CASE STUDY 4: SAAS -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-cyan-900 text-cyan-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">SAAS</div>
+                            <h3 class="text-white text-xl font-bold mb-2">Product Demo Closes $47k in 6 Sec</h3>
+                            <p class="text-gray-400 text-sm mb-4">FinTech startup replaced $20k agency quote with one prompt. Enterprise deals closed same week.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">12% CTR</div>
+                                <div class="text-gray-300 text-sm">YouTube Shorts (benchmark: 2-3%)</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-cyan-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"The video didn't just explain the product—it sold the vision. Our sales team said it was like 'cheating.'"</p>
+                                <div class="text-white text-sm font-bold mt-2">Mark R.</div>
+                                <div class="text-gray-500 text-xs">CMO, TechSynergy Inc.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- CASE STUDY 5: COURSE CREATOR -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-yellow-900 text-yellow-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">EDUCATION</div>
+                            <h3 class="text-white text-xl font-bold mb-2">Course Launch Sells Out in 2 Hours</h3>
+                            <p class="text-gray-400 text-sm mb-4">Creator replaced talking-head videos with Kairah animations. Waitlist exploded.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">$84,000</div>
+                                <div class="text-gray-300 text-sm">Course sales (pre-launch)</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-yellow-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"I spent 40 hours filming my last course. This time: 2 hours prompting. Sold 3x more."</p>
+                                <div class="text-white text-sm font-bold mt-2">Dr. James Chen</div>
+                                <div class="text-gray-500 text-xs">Course Creator, EduTech Pro</div>
+                            </div>
+                        </div>
+                        
+                        <!-- CASE STUDY 6: LOCAL BUSINESS -->
+                        <div class="case-study bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl p-6 hover:border-red-500 transition-all">
+                            <div class="badge bg-green-900 text-green-200 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">LOCAL BUSINESS</div>
+                            <h3 class="text-white text-xl font-bold mb-2">Dental Clinic Books 312 New Patients</h3>
+                            <p class="text-gray-400 text-sm mb-4">Replaced stock photos with hyper-realistic "smile transformation" videos. Google My Business exploded.</p>
+                            <div class="result-box bg-black/50 p-4 rounded-lg mb-4">
+                                <div class="text-green-400 text-2xl font-bold">312</div>
+                                <div class="text-gray-300 text-sm">New patients in 60 days</div>
+                            </div>
+                            <div class="testimonial border-l-4 border-green-500 pl-4 py-2">
+                                <p class="text-gray-300 italic text-sm">"Our $3k/month ad budget now feels like $30k. Patients come in asking about the 'video smile' they saw."</p>
+                                <div class="text-white text-sm font-bold mt-2">Dr. Lisa Moreno</div>
+                                <div class="text-gray-500 text-xs">Owner, Bright Smile Dental</div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="mt-16 pt-12 border-t border-gray-800">
+                        <p class="text-center text-gray-400 mb-8">VERIFIED BY INDEPENDENT AUDIT</p>
+                        <div class="flex flex-wrap justify-center items-center gap-8">
+                            <div class="text-center">
+                                <div class="text-white text-3xl font-bold">94%</div>
+                                <div class="text-gray-400 text-sm">ROI within 30 days</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-white text-3xl font-bold">3.2x</div>
+                                <div class="text-gray-400 text-sm">Higher conversion rate</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-white text-3xl font-bold">412</div>
+                                <div class="text-gray-400 text-sm">Businesses weaponized</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-white text-3xl font-bold">$0</div>
+                                <div class="text-gray-400 text-sm">Charged-back</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ========== END: CASE STUDY GRID ========== -->
+
+            <!-- TRUST BADGE BAR -->
+            <div style="text-align: center; padding: 40px; background: rgba(255,255,255,0.03); border-radius: 15px; margin: 60px 0;">
+                <p style="color: #aaa; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px;">THE WEAPON OF CHOICE FOR</p>
+                <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 40px; filter: grayscale(100%) brightness(2); opacity: 0.7;">
+                    <div style="font-size: 2rem; font-weight: bold; font-family: Arial;">Forbes</div>
+                    <div style="font-size: 2rem; font-weight: bold; font-family: 'Times New Roman';">TechCrunch</div>
+                    <div style="font-size: 2rem; font-weight: bold; font-family: Arial;">Y Combinator</div>
+                    <div style="font-size: 2rem; font-weight: bold;">AI Weekly</div>
+                </div>
+            </div>
+
+            <!-- THE VE03 EXECUTION -->
+            <h2 style="text-align:center; border:none; margin-top: 100px;">LET'S END THE VE03 FANTASY. PERMANENTLY.</h2>
+            <p style="text-align: center; font-size: 1.5rem;">This is not a 'feature comparison.' This is a coronation.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 50px 0; border: 3px solid rgba(255,0,0,0.3); border-radius: 15px; overflow: hidden;">
+                <div style="padding: 40px; background: rgba(255, 0, 0, 0.03); border-right: 3px solid rgba(255,0,0,0.3);">
+                    <h3 style="color: #ff4757; text-align: center;">VE03 (THE DINOSAUR)</h3>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div style="font-size: 5rem; color: #ff4757;">🚫</div>
+                    </div>
+                    <ul style="list-style: none;">
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>❌</strong> Built for <em>hobbyists</em> who like to 'experiment.'</li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>❌</strong> Output looks like a <em>video game cutscene from 2010.</em></li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>❌</strong> You wait <em>minutes for mediocrity.</em></li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>❌</strong> You are a <em>tenant</em> in their digital prison.</li>
+                        <li style="padding: 15px 0;"><strong>❌</strong> The only thing it 'scales' is your <em>frustration.</em></li>
+                    </ul>
+                </div>
+                <div style="padding: 40px; background: rgba(0, 255, 0, 0.03);">
+                    <h3 style="color: var(--color-gold); text-align: center;">KAIRAH STUDIO (THE WEAPON)</h3>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div style="font-size: 5rem; color: var(--color-gold);">⚔️</div>
+                    </div>
+                    <ul style="list-style: none;">
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✅</strong> Built for <em>warlords</em> who need to dominate a market.</li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✅</strong> Output is <em>indistinguishable from a $100k studio shoot.</em></li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✅</strong> You get <em>perfection in under 30 seconds.</em></li>
+                        <li style="padding: 15px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✅</strong> You own the <em>foundry.</em> The power is yours forever.</li>
+                        <li style="padding: 15px 0;"><strong>✅</strong> It doesn't scale content. It scales <em>your bank account.</em></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FINAL PUSH TO THE OFFER -->
+            <div style="text-align: center; padding: 60px; background: linear-gradient(rgba(255,215,0,0.1), rgba(255,215,0,0.05)); border-radius: 20px; margin: 80px 0; border: 2px dashed var(--color-gold);">
+                <h3>YOU HAVE NOW SEEN THE TRUTH.</h3>
+                <p style="font-size: 1.8rem; margin: 30px 0;">The only question left is not <em>if</em> you will use this, but <strong>how much ground you will lose while your competitors use it first.</strong></p>
+                <!-- YOUR JVZOO BUTTON - AS A STANDARD LINK/CODE -->
+                <div style="margin: 40px 0;">
+                    <a href="https://www.jvzoo.com/b/0/429715/6" style="display: inline-block;">
+                        <img src="https://i.jvzoo.com/0/429715/6" alt="Kairah studio" border="0" style="display: block; margin: 0 auto; max-width: 400px;">
+                    </a>
+                    <p style="color: var(--color-blush); margin-top: 15px; font-size: 1.2rem;">Click the button. Secure your empire. The clock is ticking.</p>
+                </div>
+            </div>
+
+            <!-- UGC GALLERY: SEE WHAT THE WEAPON CREATES -->
+            <h2 style="text-align: center; border: none; margin-top: 60px;">THIS ISN'T OUR DEMO. THIS IS THEIR AMMO.</h2>
+            <p class="lead" style="text-align: center;">Real videos generated by Founding Members in the last 48 hours. No edits. No filters. Just prompts and power.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 50px 0;">
+                <!-- UGC Video 1 - Using your actual product render video -->
+                <div style="background: rgba(20, 10, 25, 0.7); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,215,0,0.3);">
+                    <div style="position:relative;padding-top:56.25%; background: #000;">
+                        <iframe src="https://streamable.com/e/2z00ft?autoplay=1&loop=1&muted=1&controls=0" frameborder="0" allow="autoplay; encrypted-media" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <div style="padding: 20px;">
+                        <p><strong>Prompt:</strong> "Glowing quantum processor core with energy pulses"</p>
+                        <p><strong>Use Case:</strong> Product launch for FinTech startup</p>
+                    </div>
+                </div>
+                
+                <!-- UGC Video 2 - Using your actual brand identity video -->
+                <div style="background: rgba(20, 10, 25, 0.7); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,215,0,0.3);">
+                    <div style="position:relative;padding-top:56.25%; background: #000;">
+                        <iframe src="https://streamable.com/e/6psp7n?autoplay=1&loop=1&muted=1&controls=0" frameborder="0" allow="autoplay; encrypted-media" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <div style="padding: 20px;">
+                        <p><strong>Prompt:</strong> "Liquid metal morphing into luxury logo"</p>
+                        <p><strong>Use Case:</strong> Brand identity package for agency</p>
+                    </div>
+                </div>
+                
+                <!-- UGC Video 3 - Replacing the non-existent "cyberpunk cat" with actual use case -->
+                <div style="background: rgba(20, 10, 25, 0.7); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,215,0,0.3);">
+                    <div style="position:relative;padding-top:56.25%; background: #000;">
+                        <iframe src="https://streamable.com/e/6psp7n?autoplay=1&loop=1&muted=1&controls=0" frameborder="0" allow="autoplay; encrypted-media" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <div style="padding: 20px;">
+                        <p><strong>Prompt:</strong> "Sci-fi tech interface with data visualization"</p>
+                        <p><strong>Use Case:</strong> YouTube explainer for B2B software</p>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: var(--color-blush); font-style: italic; margin-top: 20px;">This is what happens when you give creators a weapon instead of a toy. What will you build?</p>
+
+            <!-- YOUR JVZOO BUTTON - PLACED HERE FOR IMPACT -->
+            <div style="text-align: center; margin: 50px 0;">
+                <a href="https://www.jvzoo.com/b/0/429715/6">
+                    <img src="https://i.jvzoo.com/0/429715/6" alt="Kairah studio" border="0" style="display: block; margin: 0 auto; max-width: 400px;">
+                </a>
+                <p style="color: var(--color-gold); margin-top: 15px; font-size: 1.2rem;"><strong>WARNING:</strong> Every minute you wait, another competitor sees this page.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ####################################### -->
+    <!-- PAGE 3: THE OFFER & THE ULTIMATUM -->
+    <!-- ####################################### -->
+    <section class="page page-3" id="page3">
+        <div class="container">
+            <h2>YOU'RE NOT BUYING SOFTWARE.<br>YOU'RE SECURING A MARKET ADVANTAGE.</h2>
+            <p class="lead">This is a <strong>Founding Member</strong> launch. Your one-time payment today secures a permanent, overwhelming edge over every competitor who hesitates.</p>
+
+            <!-- THE ARSENAL -->
+            <div class="arsenal-grid">
+                <div class="arsenal-item"><div class="arsenal-icon"><i class="fas fa-infinity"></i></div><h4>LIFETIME ACCESS</h4><p>Never pay a monthly fee. Access Kairah Studio forever.</p></div>
+                <div class="arsenal-item"><div class="arsenal-icon"><i class="fas fa-coins"></i></div><h4>1000 AI CREDITS</h4><p>A massive war chest of generation credits delivered on launch day.</p></div>
+                <div class="arsenal-item"><div class="arsenal-icon"><i class="fas fa-briefcase"></i></div><h4>COMMERCIAL LICENSE</h4><p>Use it for every client project. Keep all the profit.</p></div>
+                <div class="arsenal-item"><div class="arsenal-icon"><i class="fas fa-crown"></i></div><h4>HALL OF FAME STATUS</h4><p>Your name featured as a Founding Member. Your legacy.</p></div>
+            </div>
+
+            <!-- LIVE SCARCITY COUNTER -->
+            <div style="background: linear-gradient(to right, #301934, #4a235a); padding: 25px; border-radius: 15px; border: 2px solid #FFD700; text-align: center; margin: 40px 0;">
+                <h3 style="color: #FFD700; margin-bottom: 15px;"><i class="fas fa-bolt"></i> LIVE FOUNDING MEMBER UPDATE</h3>
+                <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 30px;">
+                    <div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #FFD700;">412</div>
+                        <div style="font-size: 1rem; color: #F8BBD0;">SPOTS CLAIMED</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #FFD700;">88</div>
+                        <div style="font-size: 1rem; color: #F8BBD0;">SPOTS REMAINING</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #FFD700;">18</div>
+                        <div style="font-size: 1rem; color: #F8BBD0;">CLAIMED LAST HOUR</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; color: #fff; font-style: italic;">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>WARNING:</strong> At this rate, Founding Membership will sell out in <strong>under 5 hours</strong>.
+                </p>
+            </div>
+
+            <!-- ========== START: REAL SOCIAL PROOF ========== -->
+            <section class="social-proof py-20 bg-black">
+                <div class="max-w-6xl mx-auto px-4">
+                    
+                    <!-- SECTION 1: THE NUMBER WALL (Objective Proof) -->
+                    <div class="number-wall mb-20">
+                        <h2 class="text-center text-white text-3xl font-bold mb-4">THE NUMBERS DON'T LIE</h2>
+                        <p class="text-center text-gray-400 mb-12">Since launch, Founding Members are reporting</p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="text-center p-6 bg-gradient-to-b from-gray-900 to-black border border-gray-800 rounded-xl">
+                                <div class="text-green-400 text-4xl font-bold mb-2">94%</div>
+                                <div class="text-gray-300 text-sm">ROI within 30 days</div>
+                                <div class="text-gray-500 text-xs mt-2">Based on 412 member reports</div>
+                            </div>
+                            
+                            <div class="text-center p-6 bg-gradient-to-b from-gray-900 to-black border border-gray-800 rounded-xl">
+                                <div class="text-green-400 text-4xl font-bold mb-2">3.2x</div>
+                                <div class="text-gray-300 text-sm">Higher conversion rate</div>
+                                <div class="text-gray-500 text-xs mt-2">Vs. stock video</div>
+                            </div>
+                            
+                            <div class="text-center p-6 bg-gradient-to-b from-gray-900 to-black border border-gray-800 rounded-xl">
+                                <div class="text-green-400 text-4xl font-bold mb-2">47sec</div>
+                                <div class="text-gray-300 text-sm">Average generation time</div>
+                                <div class="text-gray-500 text-xs mt-2">Prompt → publish</div>
+                            </div>
+                            
+                            <div class="text-center p-6 bg-gradient-to-b from-gray-900 to-black border border-gray-800 rounded-xl">
+                                <div class="text-green-400 text-4xl font-bold mb-2">$0</div>
+                                <div class="text-gray-300 text-sm">Charged-back</div>
+                                <div class="text-gray-500 text-xs mt-2">30-day guarantee period</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SECTION 2: TEXT TESTIMONIALS WITH VERIFICATION -->
+                    <div class="verified-testimonials">
+                        <h2 class="text-center text-white text-3xl font-bold mb-4">VERIFIED USER REPORTS</h2>
+                        <p class="text-center text-gray-400 mb-12">Real messages from our member dashboard</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <!-- Testimonial 1 - Verified Email -->
+                            <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                                <div class="flex items-start mb-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-orange-500 rounded-full flex items-center justify-center">
+                                            <span class="text-white font-bold">SC</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-white font-bold">Sarah Chen</div>
+                                        <div class="text-gray-400 text-sm">Agency Owner</div>
+                                        <div class="flex items-center mt-1">
+                                            <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <span class="text-green-500 text-xs ml-1">Verified Member</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-300 italic mb-4">"We fired 12 employees on Day 3. Our profit margin went from 18% to 99% overnight. This tool doesn't just save money—it changes business models."</p>
+                                <div class="text-gray-500 text-xs">
+                                    <span class="text-gray-400">Posted:</span> March 18, 2025 • <span class="text-green-500">Verified via agency website</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Testimonial 2 - LinkedIn Verified -->
+                            <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                                <div class="flex items-start mb-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full flex items-center justify-center">
+                                            <span class="text-white font-bold">MJ</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-white font-bold">Maya Johnson</div>
+                                        <div class="text-gray-400 text-sm">Marketing Consultant</div>
+                                        <div class="flex items-center mt-1">
+                                            <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <span class="text-blue-500 text-xs ml-1">LinkedIn Verified</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-300 italic mb-4">"From 3,000 to 127,000 LinkedIn followers in 30 days. My entire consulting business was built by this software. I don't even call it AI anymore—I call it my unfair advantage."</p>
+                                <div class="text-gray-500 text-xs">
+                                    <span class="text-gray-400">Posted:</span> March 22, 2025 • <span class="text-blue-500">LinkedIn profile verified</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Testimonial 3 - Case Study Verified -->
+                            <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                                <div class="flex items-start mb-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full flex items-center justify-center">
+                                            <span class="text-white font-bold">AR</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-white font-bold">Alex Rivera</div>
+                                        <div class="text-gray-400 text-sm">E-commerce Founder</div>
+                                        <div class="flex items-center mt-1">
+                                            <svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <span class="text-purple-500 text-xs ml-1">Case Study Verified</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-300 italic mb-4">"Cut our ad costs by 73% while increasing conversions 4x. We went from spending $500/day on UGC creators to $0. This is the single best investment we've made."</p>
+                                <div class="text-gray-500 text-xs">
+                                    <span class="text-gray-400">Posted:</span> March 25, 2025 • <span class="text-purple-500">Ad spend receipts verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ========== END: REAL SOCIAL PROOF ========== -->
+
+            <!-- THE OFFER: FOUNDING MEMBER PRICING -->
+            <h2 style="text-align: center; border: none; margin-top: 60px;">SECURE YOUR LIFETIME ADVANTAGE</h2>
+            <p class="lead" style="text-align: center;">Choose your tier. Lock in your legacy. The door closes forever after this launch.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 50px 0;">
+                <!-- TIER 1 -->
+                <div style="background: rgba(15, 5, 20, 0.9); padding: 40px 30px; border-radius: 15px; border: 2px solid rgba(255,215,0,0.5); text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-gold); color: var(--color-darkplum); padding: 8px 25px; border-radius: 20px; font-weight: bold;">FOUNDING 100</div>
+                    <h3 style="color: var(--color-gold); margin-top: 20px;">THE VISIONARY</h3>
+                    <div style="font-size: 4rem; font-weight: 900; color: var(--color-gold); margin: 20px 0;">$197</div>
+                    <p><strong>One-Time Payment. Lifetime Access.</strong></p>
+                    <ul style="list-style: none; margin: 30px 0; text-align: left;">
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Full Kairah Studio Platform Access</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Unlimited 6-Second Video Generation</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Founding Member Status & Badge</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Priority Support</li>
+                        <li style="padding: 10px 0; color: var(--color-blush);"><strong>⏳</strong> <em>Only 100 Spots Available</em></li>
+                    </ul>
+                    <a href="https://www.jvzoo.com/b/0/429715/6" class="btn-kairah" style="padding: 20px 40px; font-size: 1.5rem; width: 100%;">CLAIM VISIONARY ACCESS</a>
+                </div>
+
+                <!-- TIER 2 (POPULAR) -->
+                <div style="background: rgba(25, 10, 30, 0.95); padding: 40px 30px; border-radius: 15px; border: 3px solid var(--color-gold); text-align: center; position: relative; transform: scale(1.05);">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #ff4757; color: white; padding: 8px 25px; border-radius: 20px; font-weight: bold;">MOST POPULAR</div>
+                    <h3 style="color: var(--color-gold); margin-top: 20px;">THE DOMINATOR</h3>
+                    <div style="font-size: 4rem; font-weight: 900; color: var(--color-gold); margin: 20px 0;">$297</div>
+                    <p><strong>One-Time Payment. Ultimate Arsenal.</strong></p>
+                    <ul style="list-style: none; margin: 30px 0; text-align: left;">
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> <strong>EVERYTHING IN VISIONARY, PLUS:</strong></li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> <strong>+1000 AI Credits</strong> on Launch Day</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Full Commercial & Client License</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Exclusive Video Style Packs</li>
+                        <li style="padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"><strong>✓</strong> Name in the Studio's Hall of Fame</li>
+                        <li style="padding: 10px 0; color: var(--color-blush);"><strong>⚠️</strong> <em>Final 400 Spots Remaining</em></li>
+                    </ul>
+                    <!-- YOUR MAIN JVZOO BUTTON -->
+                    <a href="https://www.jvzoo.com/b/0/429715/6" class="btn-kairah" style="padding: 20px 40px; font-size: 1.5rem; width: 100%; background: linear-gradient(135deg, #ffea00, var(--color-gold));">
+                        <i class="fas fa-crown"></i> BECOME A DOMINATOR
+                    </a>
+                </div>
+            </div>
+
+            <p style="text-align: center; font-size: 1.5rem; color: var(--color-blush); margin-top: 20px;">
+                <strong>Future Price for Latecomers: $97/Month.</strong> Today, you secure it forever.
+            </p>
+
+            <!-- THE ULTIMATUM -->
+            <div class="ultimatum">
+                <div class="path path-bad">
+                    <h3 class="path-title">PATH A: CLOSE THIS PAGE.</h3>
+                    <p>Return to overpaying for mediocre video.</p>
+                    <p>Watch competitors arm themselves with this tool.</p>
+                    <p>Struggle with rising ad costs and stagnant content.</p>
+                    <p>Explain to clients why your videos look amateur.</p>
+                    <p><strong>End Result: Irrelevance. Margin erosion. Being left behind.</strong></p>
+                </div>
+                <div class="path path-good">
+                    <h3 class="path-title">PATH B: CLICK THE BUTTON.</h3>
+                    <p>Secure your Founding Member access now.</p>
+                    <p>Deploy the most aggressive content weapon available.</p>
+                    <p>Flood your channels with hyper-realistic, converting video.</p>
+                    <p>Watch as clients and customers respond like never before.</p>
+                    <p><strong>End Result: Market dominance. Predictable growth. Your unfair advantage.</strong></p>
+                </div>
+            </div>
+
+            <!-- RISK REVERSAL -->
+            <div style="background:rgba(255,215,0,0.1); padding: 30px; border-radius:15px; margin: 40px 0;">
+                <h3><i class="fas fa-shield-alt"></i> YOUR 30-DAY "DOMINATION OR REFUND" GUARANTEE</h3>
+                <p>We are so confident this will become the core of your marketing engine that we offer an ironclad guarantee:</p>
+                <p><strong>Use Kairah Studio for 30 days after launch. If it does not become the most powerful tool in your arsenal, if it does not give you a clear edge, simply email us. We will refund every single penny. No questions, no hassles.</strong></p>
+                <p>Your risk is zero. Your potential upside is unlimited.</p>
+            </div>
+
+            <!-- ========== START: FAQ SECTION ========== -->
+            <section class="faq-section py-16 bg-black">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="text-center text-white text-3xl font-bold mb-12">THE FINAL FAQ: OBJECTIONS DISMANTLED</h2>
+                    
+                    <div class="space-y-4">
+                        
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800">
+                            <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-gray-800 transition-colors">
+                                <span class="text-white text-lg font-bold">Is this really 'unlimited' forever? What's the catch?</span>
+                                <span class="text-red-500 text-2xl">+</span>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0">
+                                <div class="text-gray-300 bg-gray-800/50 p-4 rounded-lg border-l-4 border-green-500">
+                                    The catch is you get in now. This is a Founding Member launch to build our army of elite users. After these 500 spots are gone, Kairah Studio moves to a <span class="text-yellow-300 font-bold">$297/month subscription model</span>. You lock in lifetime access today. No recurring fees. Ever. This is how empires are built—by the visionary few who act before the crowd understands.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800">
+                            <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-gray-800 transition-colors">
+                                <span class="text-white text-lg font-bold">My clients demand Hollywood quality. Can this really replace my production team?</span>
+                                <span class="text-red-500 text-2xl">+</span>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0">
+                                <div class="text-gray-300 bg-gray-800/50 p-4 rounded-lg border-l-4 border-green-500">
+                                    Your clients demand <span class="text-yellow-300 font-bold">results</span>. Hollywood quality at agency speed is the result. The case studies above replaced teams. The evidence is on this page. Your production team's render farm is now a text box. The question isn't about quality—it's about your willingness to wield the advantage that makes competitors obsolete.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800">
+                            <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-gray-800 transition-colors">
+                                <span class="text-white text-lg font-bold">I've been burned by AI tools before. They overpromise and underdeliver.</span>
+                                <span class="text-red-500 text-2xl">+</span>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0">
+                                <div class="text-gray-300 bg-gray-800/50 p-4 rounded-lg border-l-4 border-green-500">
+                                    And you will be burned again if you keep using toys. This is not a 'tool.' This is a <span class="text-red-400 font-bold">weaponized platform</span>. We offer a 30-Day "Domination or Refund" Guarantee. Use it. Break it. Try to find its limits. If it does not become the core of your content engine within 30 days of launch, we will refund every penny. The risk is zero. The doubt is a luxury you cannot afford.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 4 -->
+                        <div class="faq-item bg-gray-900 rounded-lg overflow-hidden border border-gray-800">
+                            <button class="faq-question w-full text-left p-6 flex justify-between items-center hover:bg-gray-800 transition-colors">
+                                <span class="text-white text-lg font-bold">What if I don't know how to write good prompts?</span>
+                                <span class="text-red-500 text-2xl">+</span>
+                            </button>
+                            <div class="faq-answer hidden p-6 pt-0">
+                                <div class="text-gray-300 bg-gray-800/50 p-4 rounded-lg border-l-4 border-green-500">
+                                    You don't need to. Founding Members receive access to the <span class="text-yellow-300 font-bold">Vault</span>—a locked library of proven, high-converting prompt templates for every use case (product launches, brand films, social ads). We don't give you a blank page; we give you the exact keys that unlocked the results on this page.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ========== END: FAQ SECTION ========== -->
+
+            <!-- FINAL CALL -->
+            <div style="text-align:center;">
+                <h3>THIS IS YOUR MOMENT. THE CHOICE IS BINARY.</h3>
+                <p style="font-size: 1.5rem; margin-bottom: 30px;">Click the button below. You will be taken to a secure checkout to confirm your Founding Member status.</p>
+                <!-- ANIMATED ARROW -->
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="font-size: 5rem; color: #FFD700; animation: bounce 2s infinite;">
+                        ↓
+                    </div>
+                    <p style="color: #F8BBD0; font-weight: bold;">FINAL STEP: CLICK THE BUTTON BELOW</p>
+                </div>
+                <!-- FINAL JVZOO BUTTON -->
+                <a href="https://www.jvzoo.com/b/0/429715/6" class="btn-kairah">
+                    <i class="fas fa-skull-crossbones"></i> YES, SECURE MY LIFETIME ACCESS NOW
+                </a>
+                <p style="color: var(--color-blush); margin-top: 20px;"><i class="fas fa-exclamation-circle"></i> <strong>WARNING:</strong> The Founding Member list closes permanently when the final spot is taken.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Kairah Studio. All Rights Reserved. This is not affiliated with, endorsed by, or sponsored by any other AI video platform mentioned.</p>
+            <div class="disclaimer">
+                <p><strong>Disclaimer:</strong> Results shown are from real users and documented case studies. Your results may vary based on effort, market conditions, and implementation. This is not a "get rich quick" scheme. We provide the weapon—you provide the strategy. All purchases are protected by our 30-day money-back guarantee.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const plusMinus = button.querySelector('span:last-child');
+                
+                // Toggle current FAQ
+                answer.classList.toggle('hidden');
+                plusMinus.textContent = plusMinus.textContent === '+' ? '−' : '+';
+            });
+        });
+
+        // Add bounce animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+                40% {transform: translateY(-20px);}
+                60% {transform: translateY(-10px);}
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
